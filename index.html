@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <title>Pegadinha dos Amigos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <div class="tag">🎉 PEGADINHA DOS AMIGOS</div>
+    <h1>Vamos descobrir uma coisa...</h1>
+    <p class="subtitle">Responda à pergunta e veja se consegue escapar do botão fujão. 😅</p>
+
+    <form id="name-form">
+      <label for="name">Primeiro, qual é o seu nome?</label>
+      <input id="name" maxlength="40" autocomplete="given-name" placeholder="Digite seu nome" required>
+      <button class="primary" type="submit">Continuar</button>
+    </form>
+
+    <section id="quiz" hidden>
+      <p class="hello" id="hello"></p>
+      <h2>Você é o(a) mais enrolado(a) da turma? 🤣</h2>
+      <p class="subtitle">Escolha sua resposta... se conseguir!</p>
+      <div class="buttons" id="button-area">
+        <button class="primary answer" data-answer="Sim">SIM 😂</button>
+        <button class="secondary answer" id="no-button" data-answer="Não">NÃO 😇</button>
+      </div>
+      <p class="small">É só uma brincadeira. Você pode fechar esta página quando quiser.</p>
+    </section>
+
+    <section id="thanks" hidden>
+      <div class="success">🎊</div>
+      <h2>Resposta registrada!</h2>
+      <p id="thanks-message" class="subtitle"></p>
+      <button class="secondary" onclick="location.reload()">Voltar</button>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+    <footer>Uma brincadeira entre amigos • Responda se quiser</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d1d"><title>Painel • Pegadinha dos Amigos</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard{width:min(100%,900px);text-align:left}.dashboard h1{text-align:left}
+    .login{display:grid;gap:12px;max-width:360px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+    .stat{padding:18px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1c}.stat strong{display:block;font-size:28px}
+    .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:400px}th,td{text-align:left;padding:13px;border-bottom:1px solid #ffffff18}th{color:#c4a7ff}
+    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    @media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+  </style>
+</head>
+<body>
+  <main class="card dashboard">
+    <div class="tag">🔒 PAINEL ADMINISTRATIVO</div>
+    <h1>Resultados da brincadeira</h1>
+    <section id="login-area">
+      <p class="subtitle">Entre com o usuário administrador criado no Supabase.</p>
+      <form id="login-form" class="login">
+        <label for="email">E-mail</label><input id="email" type="email" required autocomplete="username">
+        <label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password">
+        <button class="primary">Entrar</button>
+      </form>
+    </section>
+    <section id="panel" hidden>
+      <div class="toolbar"><p class="subtitle">Respostas registradas</p><div><button class="secondary" id="refresh">Atualizar</button> <button class="secondary" id="logout">Sair</button></div></div>
+      <div class="stats">
+        <div class="stat"><span class="small">Total</span><strong id="total">0</strong></div>
+        <div class="stat"><span class="small">SIM 😂</span><strong id="yes">0</strong></div>
+        <div class="stat"><span class="small">NÃO 😇</span><strong id="no">0</strong></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Resposta</th><th>Data</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <p id="message" class="error" role="alert"></p>
+    <footer>Dados visíveis somente para a conta administrativa autenticada.</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="results.js"></script>
+</body></html>
